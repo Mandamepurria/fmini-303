@@ -123,8 +123,13 @@ static void obv_load_program(track_t *t, uint32_t tr, uint32_t i)   /* factory p
     uint8_t *p = obv_patch[tr];
     for (j = 0; j < OB_NPARAM; j++)
         p[j] = OBV_FACTORY[i].v[j];
-    for (j = 0; j < OBV_PB - OB_NPARAM; j++)           /* the name, then spaces */
-        p[OB_NPARAM + j] = j < OB_PATCH_NAME && OBV_FACTORY[i].name[j] ? (uint8_t)OBV_FACTORY[i].name[j] : (uint8_t)OBV_NAMEPAD;
+    {
+        uint32_t live = 1;                             /* the name, then spaces (never read past the string's end) */
+        for (j = 0; j < OBV_PB - OB_NPARAM; j++) {
+            live = live && j < OB_PATCH_NAME && OBV_FACTORY[i].name[j];
+            p[OB_NPARAM + j] = live ? (uint8_t)OBV_FACTORY[i].name[j] : (uint8_t)OBV_NAMEPAD;
+        }
+    }
     obv_ready[tr] = 1;
     obv_to_edit(t, tr);
     obv_host_from_patch(t, tr);

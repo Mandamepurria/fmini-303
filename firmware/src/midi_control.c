@@ -250,6 +250,7 @@ static const uint8_t MIDI_CC_ENG[NENGINES] = {
     0x12,                                             /* ACID CUT RES (CC23..28: the rest, midi_cc_map) */
     0x12,                                             /* OBERV CUTOFF RESO (the others: OberVave's CC numbers, midi_cc_map) */
     0x12,                                             /* SYNTHEX CUTOFF RESO (CC23..28: the rest, midi_cc_map) */
+    0x56,                                             /* WAVET CUT RES (CC23..28: E2..E7 would be the rest; see midi_cc_map) */
 };
 /* a CC sets parameter id of track t as a knob would: 0..127 over its range */
 static void midi_cc_set(track_t *t, uint32_t id, uint32_t value)

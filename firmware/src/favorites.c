@@ -10,7 +10,7 @@ static favorites_t favorites __attribute__((section(".pool")));
 /* rows 14 and 15 of factory[] are the MIDI LEARN map and the settings (midi_learn.c, below): the engines 0..13 keep their own row.
  * ACID build: FMINI (14), ACID (15), OBERV (16) and SYNTHEX (17) have favourites too, in the two rows of the engines retired in 1.13
  * (GRAIN, 8, and SLICE, 13), which nothing reads: FMINI's 200 slots take 25 bytes of row 13; ACID (6 presets) row 8 byte 0, OBERV (70) bytes 1..9,
- * SYNTHEX (80) bytes 10..19. A star a retired engine had left there (a setting kept from before 1.13) would show on those; the bytes
+ * SYNTHEX (80) bytes 10..19, WAVET (96) bytes 20..31. A star a retired engine had left there (a setting kept from before 1.13) would show on those; the bytes
  * hold exactly the presets (ACID 6 in one byte: 8 bits, OBERV 70 in 9: 72, SYNTHEX 80 in 10); the editor and the UI bound a star by the engine's npresets. The rest of the table, the editor and the UI only meet favorite_has / favorite_set */
 #define FAV_ROWS 14u
 static const struct { uint8_t row, off, n; } FAV_EXT[NENGINES > 14 ? NENGINES - 14 : 1] = {
@@ -18,8 +18,9 @@ static const struct { uint8_t row, off, n; } FAV_EXT[NENGINES > 14 ? NENGINES - 
     {8, 0, 1},      /* 15 ACID */
     {8, 1, 9},      /* 16 OBERV */
     {8, 10, 10},    /* 17 SYNTHEX */
+    {8, 20, 12},    /* 18 WAVET: 96 presets, bytes 20..31 */
 };
-_Static_assert(NENGINES <= 18, "favorites.c FAV_EXT: a row of bytes for each engine past 14");
+_Static_assert(NENGINES <= 19, "favorites.c FAV_EXT: a row of bytes for each engine past 14");
 static uint8_t *fav_byte(uint32_t engine, uint32_t preset)      /* the byte that holds engine's preset's star, 0 = it has none */
 {
     if (engine < FAV_ROWS)

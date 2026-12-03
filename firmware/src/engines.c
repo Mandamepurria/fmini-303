@@ -39,6 +39,7 @@ ENG_MEM_FITS("ACID", sizeof(acid_t));
 ENG_MEM_FITS("OBERV", sizeof(obv_mem_t));
 #include "eng_synthex.c"        /* SYNTHEX: Scintilla's Elka Synthex voice and its 80 programs (scx_*.h, eng_synthex_*.h) */
 ENG_MEM_FITS("SYNTHEX", sizeof(synx_mem_t));
+#include "eng_wavet.c"          /* WAVET: an own wavetable engine, 16 tables x 8 frames (eng_wavet_tables.h, tools/gen_wavet.py) and 96 presets */
 #if FELUCCA_FM4
 #include "eng_digital.c"        /* DIGITAL: four-operator FM (retired; FELUCCA_FM4=1 builds it) */
 #endif
@@ -85,6 +86,7 @@ static const engine_t *const ENGINES[NENGINES] = {
     &ENG_ACID,                   /* 15 (ENGI_ACID) */
     &ENG_OBERV,                  /* 16 (ENGI_OBERV) */
     &ENG_SYNTHEX,                /* 17 (ENGI_SYNTHEX) */
+    &ENG_WAVET,                  /* 18 (ENGI_WAVET) */
 };
 
 /* a track's engine number as an index (the audio paths: a compare, cheaper than % NENGINES; a bad number: 0) */
@@ -119,11 +121,11 @@ static const uint8_t ENGINE_ORDER[NENG_SHOWN] = {
     ENGI_ACID,                    /* ACID */
     ENGI_OBERV,                   /* OBERV */
     ENGI_SYNTHEX,                 /* SYNTHEX */
+    ENGI_WAVET,                   /* WAVET */
 #if FELUCCA_FM4
     1,                           /* DIGITAL */
 #endif
-    2, 3, 5, 6, 7, 9,            /* PHASE LOFI VOICE TRIO WHEEL PHYS */
-    11,                          /* NOISE */
+    2, 3, 5, 6, 7, 9,            /* PHASE LOFI VOICE TRIO WHEEL PHYS (NOISE, 11, is no longer offered: the EDIT layer's keys hold 14 engines; a part that has it keeps playing it) */
     10,                          /* DRUM */
 };
 

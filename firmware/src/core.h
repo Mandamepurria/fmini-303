@@ -40,7 +40,7 @@
                                             * second core (mod.c, voice.c SPREAD, eng_formant.c): one each with two cores,
                                             * one for all with one, as up to 1.6 */
 #define C1_PI(t) ((uint32_t)((t) - trk) % C1_NP)   /* a part's copy */
-#define NENGINES 18              /* 0..17; SYNTHEX (17) comes last, OBERV (16), ACID (15), FMINI (14) before it. SAMPLE (4), GRAIN (8) and SLICE (13) are retired (1.13): their numbers stay, silent */
+#define NENGINES 19              /* 0..18; WAVET (18) comes last, SYNTHEX (17), OBERV (16), ACID (15), FMINI (14) before it. SAMPLE (4), GRAIN (8) and SLICE (13) are retired (1.13): their numbers stay, silent */
 #define ENGI_DIGITAL 1u          /* reserved without FELUCCA_FM4: never selectable (eng_ok), its sounds load as FM6 */
 #define NENG_SHOWN (14 + FELUCCA_FM4)   /* the engines one can pick: PRESETS, the EDIT layer, the editor,
                                                 * in the display order of engines.c ENGINE_ORDER */

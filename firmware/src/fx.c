@@ -1551,7 +1551,8 @@ static const uint16_t ENG_VCOST[NENGINES] = {163, FELUCCA_FM4 ? 181 : 0, 162, 67
                                              181, 129, 200,   /* FMINI: estimate, ~1.4x ANALOG per voice (host benchmark) */
                                              200,    /* ACID: estimate (OS 2: the oscillator and the ladder twice a sample), one voice a part */
                                              360,    /* OBERV: estimate (two polyBLEP oscillators, a ladder or a state-variable filter, two envelopes, the LFO) */
-                                             520};   /* SYNTHEX: estimate (Scintilla measures 22..70 % of a core for eight voices; a DOUBLE patch is two voices a key) */
+                                             520,    /* SYNTHEX: estimate (Scintilla measures 22..70 % of a core for eight voices; a DOUBLE patch is two voices a key) */
+                                             300};   /* WAVET: host benchmark, 2.1 x ANALOG with two oscillators and a sub (cubic table reads of two frames, the filter) */
 #endif
 
 /* one synth part into the dry mix and the sends of sm (mx[0]; mx[1] on the second core); a part with no voice sounding costs
