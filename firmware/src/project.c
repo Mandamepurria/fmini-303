@@ -1233,7 +1233,11 @@ static void persist_boot(void)                    /* before settings_init / pane
 #if FELUCCA_FLASH
     persist_t p;
     uint32_t f = irq_save();
-    flash_ok = FL_FAR(fl_jedec_ram)() == 0x856014u;       /* the expected 1 MiB part, else stay RAM-only */
+    {                                                  /* the stock Puya P25Q80 (85 60 14) or the UC25HQ80 of the newer units
+                                                        * (B3 60 14): both 1 MiB, the same plain SPI NOR commands; any other: RAM-only */
+        const uint32_t id = FL_FAR(fl_jedec_ram)();
+        flash_ok = id == 0x856014u || id == 0xB36014u;
+    }
     irq_restore(f);
     if (!flash_ok)
         return;
